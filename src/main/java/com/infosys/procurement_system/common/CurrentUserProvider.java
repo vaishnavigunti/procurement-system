@@ -6,8 +6,7 @@ import java.util.Optional;
 
 /**
  * Answers "who is the user making this request?".
- * Today the answer comes from a temporary X-User-Id header; in Milestone 4 a JWT-based
- * implementation replaces it and no service code changes.
+ * The answer comes from the logged-in user's JWT (see JwtCurrentUserProvider), so no service code needs to know how.
  */
 public interface CurrentUserProvider {
 
@@ -15,6 +14,6 @@ public interface CurrentUserProvider {
 
     default User requireCurrentUser() {
         return findCurrentUser().orElseThrow(() -> new ForbiddenOperationException(
-                "No current user. Send the X-User-Id header (temporary until JWT login)."));
+                "No logged-in user. Log in at POST /api/v1/auth/login and send the token as a Bearer token."));
     }
 }

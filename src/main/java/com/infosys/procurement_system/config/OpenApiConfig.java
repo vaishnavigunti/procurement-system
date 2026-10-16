@@ -8,7 +8,7 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** Swagger page title, plus an "Authorize" button where you enter the acting user's id (temporary). */
+/** Swagger page title, plus an "Authorize" button where you paste the JWT you got from /api/v1/auth/login. */
 @Configuration
 public class OpenApiConfig {
 
@@ -18,12 +18,12 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("Enterprise Procurement System API")
                         .version("v1")
-                        .description("Procurement master data, requisition workflows, purchase orders, analytics and audit."))
-                .components(new Components().addSecuritySchemes("X-User-Id", new SecurityScheme()
-                        .type(SecurityScheme.Type.APIKEY)
-                        .in(SecurityScheme.In.HEADER)
-                        .name("X-User-Id")
-                        .description("Temporary: id of the acting user. Replaced by JWT login in Milestone 4.")))
-                .addSecurityItem(new SecurityRequirement().addList("X-User-Id"));
+                        .description("Procurement master data, requisition workflows, purchase orders, analytics, reports and audit."))
+                .components(new Components().addSecuritySchemes("bearerAuth", new SecurityScheme()
+                        .type(SecurityScheme.Type.HTTP)
+                        .scheme("bearer")
+                        .bearerFormat("JWT")
+                        .description("Call POST /api/v1/auth/login, copy the token from the answer and paste it here.")))
+                .addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
     }
 }

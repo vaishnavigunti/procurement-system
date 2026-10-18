@@ -11,7 +11,8 @@ final class ChatbotKnowledge {
 
     private static final List<Faq> FAQS = List.of(
             new Faq("CREATE_REQUISITION",
-                    List.of("create requisition", "raise requisition", "new requisition", "purchase request",
+                    List.of("create requisition", "raise requisition", "new requisition", "create a requisition",
+                            "raise a requisition", "make a requisition", "purchase request",
                             "request to buy", "how do i buy", "how to buy", "want to buy", "need to buy", "raise a request"),
                     """
                     To raise a purchase requisition:
@@ -64,7 +65,8 @@ final class ChatbotKnowledge {
                     supplier, then PARTIALLY_RECEIVED or RECEIVED as goods arrive, and finally CLOSED. A PO can be cancelled \
                     before any goods are received, which makes the requisition APPROVED again."""),
             new Faq("RECEIVING",
-                    List.of("receive goods", "goods received", "delivery", "delivered", "partial delivery"),
+                    List.of("receive goods", "goods received", "received goods", "record goods", "record received",
+                            "receiving", "delivery", "delivered", "partial delivery"),
                     """
                     When goods arrive, the procurement officer records the quantity received for each PO item. \
                     You can receive in several deliveries, but never more than ordered. Once everything has arrived the PO \

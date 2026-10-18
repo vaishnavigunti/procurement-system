@@ -6,6 +6,8 @@ import Chatbot from './Chatbot.jsx';
 // New pages are added to this list as they are built.
 const MENU = [
   { to: '/', label: 'Dashboard', end: true },
+  { to: '/requisitions', label: 'Requisitions' },
+  { to: '/approvals', label: 'Approvals', roles: ['MANAGER', 'DEPARTMENT_HEAD', 'FINANCE_HEAD'] },
 ];
 
 export default function Layout() {

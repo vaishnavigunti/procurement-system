@@ -7,6 +7,11 @@ import Requisitions from './pages/Requisitions.jsx';
 import RequisitionForm from './pages/RequisitionForm.jsx';
 import RequisitionDetail from './pages/RequisitionDetail.jsx';
 import Approvals from './pages/Approvals.jsx';
+import Suppliers from './pages/Suppliers.jsx';
+import PurchaseOrders from './pages/PurchaseOrders.jsx';
+import PurchaseOrderDetail from './pages/PurchaseOrderDetail.jsx';
+import Reports from './pages/Reports.jsx';
+import AuditLog from './pages/AuditLog.jsx';
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -29,6 +34,11 @@ export default function App() {
         <Route path="requisitions/:id" element={<RequisitionDetail />} />
         <Route path="requisitions/:id/edit" element={<RequisitionForm />} />
         <Route path="approvals" element={<Approvals />} />
+        <Route path="purchase-orders" element={<PurchaseOrders />} />
+        <Route path="purchase-orders/:id" element={<PurchaseOrderDetail />} />
+        <Route path="suppliers" element={<Suppliers />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="audit" element={<AuditLog />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

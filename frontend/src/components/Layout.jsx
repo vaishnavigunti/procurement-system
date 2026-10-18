@@ -8,6 +8,10 @@ const MENU = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/requisitions', label: 'Requisitions' },
   { to: '/approvals', label: 'Approvals', roles: ['MANAGER', 'DEPARTMENT_HEAD', 'FINANCE_HEAD'] },
+  { to: '/purchase-orders', label: 'Purchase orders' },
+  { to: '/suppliers', label: 'Suppliers', roles: ['ADMIN', 'PROCUREMENT_OFFICER', 'FINANCE_HEAD', 'MANAGER', 'DEPARTMENT_HEAD'] },
+  { to: '/reports', label: 'Reports' },
+  { to: '/audit', label: 'Audit log', roles: ['ADMIN'] },
 ];
 
 export default function Layout() {

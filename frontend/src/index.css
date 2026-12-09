@@ -64,8 +64,22 @@ th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: up
 /* login */
 .login-page { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #14213d, #2f5bea); padding: 1rem; }
 .login-card { background: var(--card); width: 100%; max-width: 380px; padding: 2rem; border-radius: 14px; display: flex; flex-direction: column; gap: 1rem; }
+.login-card-wide { max-width: 760px; }
 .login-brand { color: var(--navy); padding: 0; }
 .login-card label { display: flex; flex-direction: column; gap: .3rem; font-size: .88rem; color: var(--muted); }
+.login-title { margin-bottom: .25rem; }
+.login-help { margin: 0; }
+.demo-role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .75rem; }
+.demo-role-option { min-height: 92px; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .35rem; text-align: left; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+.demo-role-option:hover:not(:disabled), .demo-role-option:focus-visible { border-color: var(--primary); background: #f5f7ff; outline: 2px solid #b8c8ff; }
+.demo-role-option:disabled { opacity: .65; cursor: wait; }
+.demo-role-option span { color: var(--muted); font-size: .83rem; }
+.account-signin { border-top: 1px solid var(--line); padding-top: .8rem; }
+.account-signin summary { color: var(--primary-dark); cursor: pointer; font-size: .9rem; font-weight: 600; }
+.account-signin-form { display: flex; flex-direction: column; gap: 1rem; }
+.account-signin { margin-top: .2rem; }
+.account-signin-form label { display: flex; flex-direction: column; gap: .3rem; font-size: .88rem; color: var(--muted); }
+.demo-notice { margin: 0; color: var(--muted); font-size: .78rem; }
 input, select, textarea { font: inherit; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); }
 input:focus, select:focus, textarea:focus { outline: 2px solid #b8c8ff; border-color: var(--primary); }
 

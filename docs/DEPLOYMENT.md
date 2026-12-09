@@ -61,6 +61,7 @@ psql "postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require" -f docs/db/V2__for
 | `APP_JWT_SECRET` | a long random text, see below |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` for now (changed in step 4) |
 | `SEED_SAMPLE_USERS` | `true` (only for the first start, see step 5) |
+| `DEMO_ROLE_SELECTION_ENABLED` | `false` by default; set to `true` only for a public demonstration using sample accounts |
 
    To make a random secret, run in PowerShell: `-join ((48..57)+(65..90)+(97..122) | Get-Random -Count 60 | ForEach-Object {[char]$_})` and copy the result. Keep it private.
 4. Click **Create Web Service**. The first build takes 5 to 10 minutes. When the log says the application has started, note your address, for example `https://procurement-api.onrender.com`.
@@ -90,6 +91,7 @@ psql "postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require" -f docs/db/V2__for
 
 - **Cold start:** free Render instances go to sleep after some inactivity, and the first request after that can take about a minute. Open the site 5 to 10 minutes before a demo to wake it up.
 - **Do not put real data in this deployment.** The sample users share a known password and there is no password-change feature yet. Share the address only with people who need it.
+- To show the role picker on the frontend, set `VITE_DEMO_ROLE_SELECTION_ENABLED=true` in the frontend host and `DEMO_ROLE_SELECTION_ENABLED=true` in the backend host. This grants anyone access to the seeded demo roles; turn it off before using real data.
 - **Changing the frontend address later:** update `CORS_ALLOWED_ORIGINS` in Render. Several addresses can be listed, separated by commas.
 - **Every push to `main`** redeploys both Render and Vercel automatically.
 

@@ -32,7 +32,13 @@ export function AuthProvider({ children }) {
     setUser(result.user);
   };
 
-  return <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>;
+  const demoLogin = async (role) => {
+    const result = await api.post('/auth/demo-login', { role });
+    tokenStore.set(result.token);
+    setUser(result.user);
+  };
+
+  return <AuthContext.Provider value={{ user, loading, login, demoLogin, logout }}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);

@@ -27,6 +27,11 @@ public class AuthController {
         return authService.login(request);
     }
 
+    @PostMapping("/demo-login")
+    public AuthResponse demoLogin(@Valid @RequestBody DemoLoginRequest request) {
+        return authService.demoLogin(request);
+    }
+
     /** Who am I? Used by the frontend after login and on page reload. */
     @GetMapping("/me")
     public MeResponse me() {
